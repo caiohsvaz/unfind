@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNFind — Achados e Perdidos</title>
+  <meta name="description" content="UNFind: protótipo acadêmico de achados e perdidos para a comunidade universitária. Desenvolvido para a Semana Ubíqua 2026 — UNAMA.">
+  <meta name="theme-color" content="#16A34A">
+  <link rel="icon" type="image/svg+xml" href="assets/imagens/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#explorar">Ir para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="site-header" id="inicio-topo">
+    <div class="container header-inner">
+      <a class="logo" href="#inicio" aria-label="UNFind — ir para o início">
+        <img src="assets/imagens/favicon.svg" alt="" width="36" height="36">
+        <span>UN<strong>Find</strong></span>
+      </a>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema">🌙</button>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#explorar">Explorar objetos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><button class="btn btn-primary" type="button" data-abrir-cadastro>＋ Cadastrar objeto</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <span class="eyebrow">Achados e Perdidos · Comunidade universitária</span>
+          <h1 id="hero-titulo">Perdeu alguma coisa? <span class="highlight">Vamos te ajudar a encontrar.</span></h1>
+          <p class="hero-sub">Conectamos pessoas que perderam e encontraram objetos dentro da universidade. Simples, rápido e gratuito.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#explorar" id="btn-hero-procurar">🔍 Procurar objeto</a>
+            <button class="btn btn-secondary btn-lg" type="button" data-abrir-cadastro>＋ Cadastrar objeto</button>
+          </div>
+        </div>
+
+        <!-- Composição decorativa (não é conteúdo informativo) -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-blob"></div>
+          <div class="float-card fc-1"><span class="fc-icon">🎒</span><span class="fc-chip chip-lost">Perdido</span></div>
+          <div class="float-card fc-2"><span class="fc-icon">📱</span><span class="fc-chip chip-found">Encontrado</span></div>
+          <div class="float-card fc-3"><span class="fc-icon">🔑</span><span class="fc-chip chip-found">Encontrado</span></div>
+          <div class="float-card fc-4"><span class="fc-icon">📚</span><span class="fc-chip chip-lost">Perdido</span></div>
+          <div class="float-card fc-5"><span class="fc-icon">🪪</span><span class="fc-chip chip-lost">Perdido</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INDICADORES ============ -->
+    <section class="stats" aria-label="Indicadores dos anúncios">
+      <div class="container">
+        <ul class="stats-grid">
+          <li class="stat">
+            <span class="stat-icon" aria-hidden="true">📋</span>
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Objetos cadastrados</span>
+          </li>
+          <li class="stat stat-lost">
+            <span class="stat-icon" aria-hidden="true">❗</span>
+            <span class="stat-value" id="stat-perdidos">0</span>
+            <span class="stat-label">Objetos perdidos</span>
+          </li>
+          <li class="stat stat-found">
+            <span class="stat-icon" aria-hidden="true">✅</span>
+            <span class="stat-value" id="stat-encontrados">0</span>
+            <span class="stat-label">Objetos encontrados</span>
+          </li>
+        </ul>
+        <p class="stats-note" id="stats-note" hidden>Os totais incluem os anúncios de exemplo (fictícios) usados na demonstração.</p>
+      </div>
+    </section>
+
+    <!-- ============ EXPLORAR ============ -->
+    <section class="section" id="explorar" aria-labelledby="explorar-titulo">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="explorar-titulo">Explorar objetos</h2>
+          <p>Pesquise pelo nome, descrição ou local e combine com os filtros.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-field">
+            <label for="busca" class="sr-only">Pesquisar objetos</label>
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input id="busca" type="search" placeholder="Pesquisar mochila, celular, carteira, chaves…" autocomplete="off">
+          </div>
+
+          <div class="filters">
+            <div class="filter-group" role="group" aria-label="Filtrar por situação">
+              <button type="button" class="chip-btn is-active" data-situacao="todos" aria-pressed="true">Todos</button>
+              <button type="button" class="chip-btn" data-situacao="perdido" aria-pressed="false">Perdidos</button>
+              <button type="button" class="chip-btn" data-situacao="encontrado" aria-pressed="false">Encontrados</button>
+            </div>
+
+            <div class="select-field">
+              <label for="filtro-categoria">Categoria</label>
+              <select id="filtro-categoria">
+                <option value="todas">Todas as categorias</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-ghost" id="btn-limpar-filtros">Limpar filtros</button>
+          </div>
+        </div>
+
+        <p class="results-info" id="resultado-info" role="status" aria-live="polite"></p>
+
+        <ul class="cards-grid" id="lista-objetos"></ul>
+
+        <div class="empty-state" id="estado-vazio" hidden>
+          <span class="empty-icon" aria-hidden="true">🧭</span>
+          <p>Nenhum objeto encontrado. Tente outra pesquisa ou categoria.</p>
+        </div>
+
+        <div class="demo-bar">
+          <p>Os anúncios marcados como <strong>Exemplo fictício</strong> existem apenas para demonstrar o funcionamento do protótipo.</p>
+          <button type="button" class="btn btn-secondary" id="btn-restaurar-demo">↺ Restaurar dados de demonstração</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="section section-alt" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="container">
+        <div class="section-head center">
+          <h2 id="como-titulo">Como funciona</h2>
+          <p>Três passos para ajudar um objeto a voltar para o dono.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Cadastre</h3>
+            <p>Informe o objeto perdido ou encontrado, com local, data e uma boa descrição.</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Encontre</h3>
+            <p>Pesquise os anúncios disponíveis usando busca e filtros por situação e categoria.</p>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Conecte-se</h3>
+            <p>Entre em contato por e-mail para combinar a devolução com segurança.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Campus<strong>Find</strong></p>
+        <p>Desenvolvido para a Semana Ubíqua 2026 — UNAMA</p>
+        <!-- EDITE AQUI: substitua pelos nomes reais da dupla -->
+        <p class="footer-credits">Desenvolvedores: <span id="dev-1">Pietro Rafael de Freitas Barra</span> e <span id="dev-2">Caio Henrique do Santos Vaz</span></p>
+      </div>
+      <div class="footer-notes">
+        <p><strong>Protótipo acadêmico.</strong> Não é um serviço oficial da universidade.</p>
+        <p>Os registros ficam armazenados apenas localmente, no seu navegador (localStorage), e não são compartilhados com outras pessoas ou dispositivos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL: CADASTRO ============ -->
+  <dialog class="modal" id="modal-cadastro" aria-labelledby="cadastro-titulo">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="cadastro-titulo">Cadastrar objeto</h2>
+        <button type="button" class="icon-btn" data-fechar aria-label="Fechar cadastro">✕</button>
+      </div>
+
+      <form id="form-cadastro" novalidate>
+        <p class="form-aviso">
+          🔒 <strong>Privacidade:</strong> o nome e o e-mail de contato informados serão exibidos publicamente neste protótipo. Não informe senhas, CPF, matrícula ou outros dados pessoais.
+        </p>
+
+        <fieldset class="field">
+          <legend>Situação <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="situacao" value="perdido"> <span>❗ Perdi um objeto</span></label>
+            <label class="radio-card"><input type="radio" name="situacao" value="encontrado"> <span>✅ Encontrei um objeto</span></label>
+          </div>
+          <p class="field-error" id="erro-situacao" role="alert"></p>
+        </fieldset>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="campo-nome">Nome do objeto <span class="req" aria-hidden="true">*</span></label>
+            <input id="campo-nome" name="nome" type="text" maxlength="60" placeholder="Ex.: Mochila preta" aria-describedby="erro-nome" required>
+            <p class="field-error" id="erro-nome" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="campo-categoria">Categoria <span class="req" aria-hidden="true">*</span></label>
+            <select id="campo-categoria" name="categoria" aria-describedby="erro-categoria" required>
+              <option value="">Selecione…</option>
+            </select>
+            <p class="field-error" id="erro-categoria" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="campo-local">Local onde foi perdido ou encontrado <span class="req" aria-hidden="true">*</span></label>
+            <input id="campo-local" name="local" type="text" maxlength="80" placeholder="Ex.: Biblioteca, Bloco B" aria-describedby="erro-local" required>
+            <p class="field-error" id="erro-local" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="campo-data">Data da ocorrência <span class="req" aria-hidden="true">*</span></label>
+            <input id="campo-data" name="data" type="date" aria-describedby="erro-data" required>
+            <p class="field-error" id="erro-data" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="campo-descricao">Descrição detalhada <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="campo-descricao" name="descricao" rows="4" maxlength="400" placeholder="Cor, marca, características, onde exatamente…" aria-describedby="erro-descricao" required></textarea>
+          <p class="field-error" id="erro-descricao" role="alert"></p>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="campo-contato">Nome de contato <span class="req" aria-hidden="true">*</span></label>
+            <input id="campo-contato" name="contato" type="text" maxlength="60" autocomplete="name" aria-describedby="erro-contato" required>
+            <p class="field-error" id="erro-contato" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="campo-email">E-mail de contato <span class="req" aria-hidden="true">*</span></label>
+            <input id="campo-email" name="email" type="email" maxlength="100" autocomplete="email" placeholder="nome@exemplo.com" aria-describedby="erro-email" required>
+            <p class="field-error" id="erro-email" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="campo-imagem">URL da imagem <span class="optional">(opcional)</span></label>
+          <input id="campo-imagem" name="imagem" type="text" inputmode="url" placeholder="https://exemplo.com/foto.jpg" aria-describedby="erro-imagem">
+          <p class="field-hint">Apenas links http ou https. Este protótipo não faz upload de arquivos.</p>
+          <p class="field-error" id="erro-imagem" role="alert"></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-fechar>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Publicar anúncio</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ============ MODAL: DETALHES ============ -->
+  <dialog class="modal" id="modal-detalhes" aria-labelledby="detalhes-titulo">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="detalhes-titulo">Detalhes do objeto</h2>
+        <button type="button" class="icon-btn" data-fechar aria-label="Fechar detalhes">✕</button>
+      </div>
+      <div id="detalhes-conteudo"></div>
+    </div>
+  </dialog>
+
+  <!-- Mensagens de sucesso/erro -->
+  <div class="toast-area" id="toast-area" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <p class="noscript">O UNFind precisa de JavaScript ativado para funcionar.</p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
